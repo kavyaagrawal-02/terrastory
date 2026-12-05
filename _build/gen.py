@@ -165,8 +165,8 @@ def chooser():
     <div class="chooser-inner">
       <button class="chooser-close" type="button" data-chooser-close aria-label="Close">×</button>
       <p class="coord">28.61°N · 77.21°E <span>Welcome to Terrastory</span></p>
-      <h2 id="chooser-title">Who are you looking for maps as?</h2>
-      <p class="chooser-sub">Choose one and we'll show you only the maps made for you. You can change this anytime.</p>
+      <h2 id="chooser-title">What brings you here?</h2>
+      <p class="chooser-sub">Pick one and we'll show you the maps that fit. You can switch any time from the top of the page.</p>
       <ul class="picks" role="list">
 {opts}
       </ul>
@@ -200,13 +200,13 @@ def page(name, title, desc, body, active="", ld=None, noindex=False):
 
 # ------------------------------------------------------------------ blocks
 GENERAL_FAQ = [
-    ("Do I need to know anything about maps or GIS?", "No. Send a location and tell us what the map is for. We handle the rest."),
+    ("Do I need to know anything about maps or GIS?", "No. Send a location and tell us what the map is for."),
     ("What do you deliver?", "High-resolution digital and print-ready files in the formats you need. We don't ship physical prints, but printing can be arranged as a custom order."),
     ("How is the price decided?", "Smaller items start from the price shown. Larger projects show a range, and the final price is customised after we understand your place and needs."),
     ("How do I pay?", "After you approve the quote. Personal orders are paid upfront; projects are 50% in advance and 50% on delivery."),
     ("How many revisions are included?", "Two rounds of revisions are included. Extra rounds are quoted separately."),
     ("Are your maps legal or survey documents?", "No. Our maps and reports are for information, design and screening. They are not legal, survey, valuation or engineering documents."),
-    ("Can I ask for something that isn't listed?", "Yes. Tell us your place and your idea, and we'll suggest what's possible."),
+    ("Can I ask for something that isn't listed?", "Yes. Write to us with the place and what you have in mind."),
 ]
 
 
@@ -235,9 +235,9 @@ def faq_ld(items):
 
 
 STEPS = [("Tell us the place", "A Google Maps pin, an address or coordinates, and what the map is for."),
-         ("Get a quote", "We suggest the right map, style and format, and confirm price and timing."),
+         ("Get a quote", "We suggest a map and a style, and tell you the price and how long it will take."),
          ("Approve a preview", "You see a watermarked preview. Two rounds of changes are included."),
-         ("Receive your files", "Final digital and print-ready files, delivered after payment.")]
+         ("Get your files", "Once you've paid, we send the final digital and print-ready files.")]
 
 
 def steps_block(coord="12.97°N 77.59°E", place="Bengaluru"):
@@ -266,7 +266,7 @@ def svc_card(a, s):
     sid, name, line, what, gets, delivery, price = s
     gl = "".join(f"<li>{E(g)}</li>" for g in gets)
     fm = ", ".join(a["formats"][:3])
-    note = "Final price customised to your project." if isinstance(price, tuple) else "Final price depends on size and detail."
+    note = "We'll quote once we know the details." if isinstance(price, tuple) else "Depends on size and detail."
     return f'''          <details class="svc" id="{sid}" data-price="{price_min(price)}">
             <summary>
               <span class="svc-main"><span class="svc-name">{E(name)}</span><span class="svc-line">{E(line)}</span></span>
@@ -285,7 +285,7 @@ def svc_card(a, s):
                   <div><dt>Formats</dt><dd>{E(fm)}, and more</dd></div>
                 </dl>
               </div>
-              <a class="btn btn-primary" href="enquire.html?service={sid}">Enquire about this</a>
+              <a class="btn btn-primary" href="enquire.html?service={sid}">Ask about this</a>
             </div>
           </details>'''
 
@@ -307,8 +307,8 @@ def formats_styles(intro_formats=None):
     return f'''    <section class="section section-tint" id="formats">
       <div class="wrap">
         <p class="coord">23.26°N 77.41°E <span>Bhopal</span></p>
-        <h2>Any map, in the form you need</h2>
-        <p class="lede">Every service can be delivered in any of these formats and styles. Mix them as you like.</p>
+        <h2>How you get it</h2>
+        <p class="lede">Any map can come in any of these formats and styles. Most people pick two or three.</p>
         <ul class="fmt-grid" role="list">
 {f}
         </ul>
@@ -326,12 +326,12 @@ def something_else(current=None):
     return f'''    <section class="section cta" aria-labelledby="else-title">
       <div class="wrap">
         <h2 id="else-title">Looking for something else?</h2>
-        <p class="cta-sub">Every place is different. Tell us yours.</p>
+        <p class="cta-sub">Tell us what you have in mind.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="enquire.html">Send a custom request</a>
           <a class="btn btn-ghost" href="services.html">Browse all services</a>
         </div>
-        <p class="others-label">Or explore maps for</p>
+        <p class="others-label">Or look at maps for</p>
         <div class="chip-row">{others}</div>
       </div>
     </section>'''
@@ -341,8 +341,8 @@ def something_else(current=None):
 for a in AUDIENCES:
     n = len(a["services"])
     cards = "\n".join(svc_card(a, s) for s in a["services"])
-    note = ("Prices are a guide. Every project is quoted after we understand your place and needs."
-            if a["mode"] == "range" else "Prices start from the amount shown and depend on size and detail.")
+    note = ("Prices are a rough guide; we quote properly once we know the place."
+            if a["mode"] == "range" else "The final price depends on size and detail.")
     fmts = "".join(f"<li>{E(x)}</li>" for x in a["formats"])
     body = f'''    <section class="page-hero" aria-labelledby="page-title">
       <div class="wrap page-hero-grid">
@@ -374,7 +374,7 @@ for a in AUDIENCES:
         <div class="section-head">
           <div>
             <h2 id="list-title">What we make for you</h2>
-            <p class="section-note">{n} map types. Tap any one for full details. {note}</p>
+            <p class="section-note">{n} kinds of map. Open any one to see what's included. {note}</p>
           </div>
         </div>
 {chips_block() if a["filter"] else ""}        <div class="svc-list" data-filterable>
@@ -419,7 +419,7 @@ body = f'''    <section class="page-hero page-hero-compact" aria-labelledby="pag
         <p class="crumb"><a href="index.html">Terrastory</a> <span aria-hidden="true">/</span> All services</p>
         <p class="coord">20.59°N 78.96°E <span>India</span></p>
         <h1 id="page-title">Every map we make.</h1>
-        <p class="hero-sub">{len(ALL)} map types for {len(AUDIENCES)} kinds of people and organisations. Search, filter, or tap any map for full details.</p>
+        <p class="hero-sub">All {len(ALL)} in one list. Search for a word like wedding, trek or NDVI, or filter by who it's for.</p>
       </div>
     </section>
 
@@ -457,7 +457,7 @@ body = f'''    <section class="page-hero page-hero-compact" aria-labelledby="pag
         <p class="crumb"><a href="index.html">Terrastory</a> <span aria-hidden="true">/</span> Enquire</p>
         <p class="coord">28.61°N 77.21°E <span>New Delhi</span></p>
         <h1 id="page-title">Tell us about your place.</h1>
-        <p class="hero-sub">Choose a service or describe your own idea. We'll reply with options, a price and a timeline. No maps or GIS knowledge needed.</p>
+        <p class="hero-sub">Pick a service if you know what you want, or just describe the idea. We reply within a working day.</p>
       </div>
     </section>
 
@@ -547,7 +547,7 @@ body = f'''    <section class="hero" aria-labelledby="hero-title">
           <a class="btn btn-primary" href="#who">Find maps for you</a>
           <a class="btn btn-ghost" href="services.html">Browse all {len(ALL)} services</a>
         </div>
-        <p class="hero-note">Designed by hand · Digital and print-ready files · Across India</p>
+        <p class="hero-note">Drawn by hand, delivered as digital and print-ready files, anywhere in India</p>
       </div>
     </section>
 
@@ -588,7 +588,7 @@ body = f'''    <section class="hero" aria-labelledby="hero-title">
             <p class="coord">15.50°N 73.83°E <span>Goa</span></p>
             <h2 id="work-title">Work</h2>
           </div>
-          <p class="section-note">Studio samples showing our styles. Tap one to see that service. Client work joins this wall as it's delivered.</p>
+          <p class="section-note">These are studio samples for now. Client work goes up here as we finish it.</p>
         </div>
         <ul class="gallery" role="list">
 {gal}
@@ -605,15 +605,15 @@ body = f'''    <section class="hero" aria-labelledby="hero-title">
           <h2 id="about-title">About Terrastory</h2>
         </div>
         <div class="about-copy">
-          <p class="about-lede">Terrastory is a map studio built on geography. We turn satellite imagery and real geographic data into maps people keep, share and use.</p>
-          <p>Every map starts from data: satellite images, terrain, water, green cover and how a place has changed over the years. Then it goes to the drawing table, where we choose what to keep, what to name and what to leave out, so the map is as beautiful as it is accurate. We work digitally with families, hotels, planners, developers, farmers, researchers and organisations across India.</p>
+          <p class="about-lede">Terrastory is a small map studio. We make maps from satellite images and geographic data, and then we take our time designing them.</p>
+          <p>We start with the data: satellite images, terrain, rivers, green cover, and older images of the same place. Then comes the slow part, deciding what to keep, what to name and what to leave out. It's the part we enjoy most. We work online with people all over India, from families and hotel owners to farmers and PhD students.</p>
           <ul class="values" role="list">
-            <li><h3>Accurate first</h3><p>Real data, clear sources, and honesty about what a map can and can't tell you.</p></li>
-            <li><h3>Made by hand</h3><p>No templates. Every map is designed around its place and its purpose.</p></li>
-            <li><h3>Easy to order</h3><p>Send a place and an idea. No maps or GIS knowledge needed.</p></li>
+            <li><h3>Accurate first</h3><p>We use real data, say where it came from, and tell you when a map can't answer your question.</p></li>
+            <li><h3>Made by hand</h3><p>We don't use templates. Each map is drawn for its own place.</p></li>
+            <li><h3>Easy to order</h3><p>A pin and one sentence about what you want is enough to start.</p></li>
           </ul>
           <aside class="studio-note" aria-label="A note from the founder">
-            <p>"I started Terrastory because a map can hold a memory as well as a measurement. Every map we send out is checked against real data and finished by hand, one place at a time."</p>
+            <p>"I spend most of my days working with satellite data for my research, and I've loved drawing maps for much longer than that. Terrastory is where I get to make maps for people instead of journals. Send me a place and I'll take it from there."</p>
             <p class="signature">Kavya Agrawal</p>
             <p class="sig-role">Founder · geographer and cartographer</p>
           </aside>
@@ -626,7 +626,7 @@ body = f'''    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <p class="coord">28.61°N · 77.21°E</p>
         <h2 id="cta-title">Have a place in mind?</h2>
-        <p class="cta-sub">Let's find its story.</p>
+        <p class="cta-sub">Send us the pin. We'll take it from there.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="enquire.html">Enquire now</a>
           <a class="btn btn-ghost" href="services.html">Browse all services</a>
