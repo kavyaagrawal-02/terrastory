@@ -196,6 +196,40 @@ const TERRASTORY = {
     run();
   }
 
+  /* ---------- Visitor type chooser ---------- */
+  const dlg = $("#chooser");
+  if (dlg) {
+    const KEY = "ts-audience";
+    const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
+    const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+    const open = () => { if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); };
+    const close = () => { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); };
+
+    // remember the audience page a visitor lands on
+    const here = $("[data-audience-page]");
+    if (here) save({ id: here.dataset.audiencePage, name: here.dataset.audienceName, page: location.pathname.split("/").pop() });
+
+    const cur = get();
+    const pill = $(".viewing");
+    if (pill && cur && cur.name) { pill.hidden = false; $(".viewing-name", pill).textContent = cur.name; }
+    const wb = $(".welcome-back");
+    if (wb && cur && cur.page) { wb.hidden = false; const l = $(".welcome-link", wb); l.href = cur.page; l.textContent = cur.name; }
+
+    $$("[data-pick]", dlg).forEach((a) => a.addEventListener("click", () => {
+      const id = a.dataset.pick;
+      if (id === "all" || id === "other") save({ id });
+      else save({ id, name: $(".pick-name", a).textContent, page: a.getAttribute("href") });
+    }));
+    $$("[data-chooser-open]").forEach((b) => b.addEventListener("click", open));
+    $$("[data-chooser-close]").forEach((b) => b.addEventListener("click", () => { if (!get()) save({ id: "skipped" }); close(); }));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) { if (!get()) save({ id: "skipped" }); close(); } });
+    dlg.addEventListener("cancel", () => { if (!get()) save({ id: "skipped" }); });
+
+    // first visit to the home page: ask who they are
+    const isHome = !!$("#who") && !!$(".hero");
+    if (isHome && !cur && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) setTimeout(open, 350);
+  }
+
   /* ---------- Enquiry form ---------- */
   const form = $("#enquiry");
   if (form) {

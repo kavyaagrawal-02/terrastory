@@ -85,6 +85,7 @@
         <button class="theme-toggle" type="button" aria-label="Switch to night map" title="Night map">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
+        <button class="viewing" type="button" data-chooser-open hidden><span class="viewing-label">Viewing as</span> <span class="viewing-name"></span></button>
         <a class="btn btn-primary btn-sm header-cta" href="enquire.html">Enquire</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <span></span><span></span>
@@ -94,10 +95,11 @@
   </header>
 
   <main id="main">
+    <span hidden data-audience-page="hotels" data-audience-name="Hotels, Resorts &amp; Homestays"></span>
     <section class="page-hero" aria-labelledby="page-title">
       <div class="wrap page-hero-grid">
         <div>
-          <p class="crumb"><a href="index.html">Terrastory</a> <span aria-hidden="true">/</span> Hotels, Resorts &amp; Homestays</p>
+          <p class="crumb"><a href="index.html">Terrastory</a> <span aria-hidden="true">/</span> Hotels, Resorts &amp; Homestays <span class="crumb-sep" aria-hidden="true">·</span> <button class="text-btn" type="button" data-chooser-open>Not you? Change</button> <span class="crumb-sep" aria-hidden="true">·</span> <a href="services.html">Explore all services</a></p>
           <p class="coord">31.10°N 77.26°E <span>Kufri</span></p>
           <h1 id="page-title">Maps that help guests explore your place.</h1>
           <p class="hero-sub">Guest maps, trail maps and landscape stories made from satellite imagery and real geographic data, designed in your brand&#x27;s look.</p>
@@ -542,6 +544,30 @@
     </section>
   </main>
 
+  <dialog class="chooser" id="chooser" aria-labelledby="chooser-title">
+    <div class="chooser-inner">
+      <button class="chooser-close" type="button" data-chooser-close aria-label="Close">×</button>
+      <p class="coord">28.61°N · 77.21°E <span>Welcome to Terrastory</span></p>
+      <h2 id="chooser-title">Who are you looking for maps as?</h2>
+      <p class="chooser-sub">Choose one and we'll show you only the maps made for you. You can change this anytime.</p>
+      <ul class="picks" role="list">
+        <li><a class="pick" href="gifts.html" data-pick="gifts"><span class="pick-name">Gifts &amp; Memories</span><span class="pick-text">A personal map of a place that means something.</span></a></li>
+        <li><a class="pick" href="weddings.html" data-pick="weddings"><span class="pick-name">Weddings &amp; Events</span><span class="pick-text">Maps for the big day, the guests and the venue.</span></a></li>
+        <li><a class="pick" href="hotels.html" data-pick="hotels"><span class="pick-name">Hotels, Resorts &amp; Homestays</span><span class="pick-text">Guest maps, trail maps and the story of your landscape.</span></a></li>
+        <li><a class="pick" href="travel.html" data-pick="travel"><span class="pick-name">Travel, Treks &amp; Tourism</span><span class="pick-text">Route maps, itineraries and destination guides.</span></a></li>
+        <li><a class="pick" href="real-estate.html" data-pick="real-estate"><span class="pick-name">Real Estate, Land &amp; Architecture</span><span class="pick-text">Location maps, site views and land change over time.</span></a></li>
+        <li><a class="pick" href="farms.html" data-pick="farms"><span class="pick-name">Farms, Orchards &amp; Agriculture</span><span class="pick-text">Field maps, crop health and water on your land.</span></a></li>
+        <li><a class="pick" href="research.html" data-pick="research"><span class="pick-name">Research, Students &amp; Academia</span><span class="pick-text">Publication-ready maps, analysis maps and training.</span></a></li>
+        <li><a class="pick" href="ngos.html" data-pick="ngos"><span class="pick-name">NGOs, CSR &amp; Institutions</span><span class="pick-text">Project maps, impact maps and campus maps.</span></a></li>
+        <li><a class="pick" href="business.html" data-pick="business"><span class="pick-name">Businesses &amp; Brands</span><span class="pick-text">Store maps, delivery areas and expansion maps.</span></a></li>
+        <li><a class="pick" href="media.html" data-pick="media"><span class="pick-name">Media, Authors &amp; Creators</span><span class="pick-text">Maps for books, articles, videos and documentaries.</span></a></li>
+      </ul>
+      <div class="chooser-foot">
+        <a class="btn btn-ghost" href="services.html" data-pick="all">Show me all services</a>
+        <a class="btn btn-ghost" href="enquire.html" data-pick="other">Something else</a>
+      </div>
+    </div>
+  </dialog>
   <footer class="site-footer">
     <div class="wrap footer-grid footer-grid-4">
       <div class="footer-brand">

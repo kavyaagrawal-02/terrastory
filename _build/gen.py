@@ -97,6 +97,7 @@ def header(active=""):
         <button class="theme-toggle" type="button" aria-label="Switch to night map" title="Night map">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
+        <button class="viewing" type="button" data-chooser-open hidden><span class="viewing-label">Viewing as</span> <span class="viewing-name"></span></button>
         <a class="btn btn-primary btn-sm header-cta" href="enquire.html">Enquire</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <span></span><span></span>
@@ -154,9 +155,28 @@ def footer():
   </footer>'''
 
 
+def chooser():
+    opts = "\n".join(f'''        <li><a class="pick" href="{a["page"]}" data-pick="{a["id"]}"><span class="pick-name">{E(a["name"])}</span><span class="pick-text">{E(a["door"])}</span></a></li>''' for a in AUDIENCES)
+    return f'''  <dialog class="chooser" id="chooser" aria-labelledby="chooser-title">
+    <div class="chooser-inner">
+      <button class="chooser-close" type="button" data-chooser-close aria-label="Close">×</button>
+      <p class="coord">28.61°N · 77.21°E <span>Welcome to Terrastory</span></p>
+      <h2 id="chooser-title">Who are you looking for maps as?</h2>
+      <p class="chooser-sub">Choose one and we'll show you only the maps made for you. You can change this anytime.</p>
+      <ul class="picks" role="list">
+{opts}
+      </ul>
+      <div class="chooser-foot">
+        <a class="btn btn-ghost" href="services.html" data-pick="all">Show me all services</a>
+        <a class="btn btn-ghost" href="enquire.html" data-pick="other">Something else</a>
+      </div>
+    </div>
+  </dialog>'''
+
+
 def page(name, title, desc, body, active="", ld=None, noindex=False):
     out = (head(title, desc, name, ld, noindex) + SYMBOLS + header(active) + '\n\n  <main id="main">\n' + body
-           + '\n  </main>\n\n' + footer() + '\n\n  <script src="script.js" defer></script>\n</body>\n</html>\n')
+           + '\n  </main>\n\n' + chooser() + '\n' + footer() + '\n\n  <script src="script.js" defer></script>\n</body>\n</html>\n')
     open(os.path.join(R, name), "w").write(out)
 
 
@@ -309,7 +329,7 @@ for a in AUDIENCES:
     body = f'''    <section class="page-hero" aria-labelledby="page-title">
       <div class="wrap page-hero-grid">
         <div>
-          <p class="crumb"><a href="index.html">Terrastory</a> <span aria-hidden="true">/</span> {E(a["name"])}</p>
+          <p class="crumb"><a href="index.html">Terrastory</a> <span aria-hidden="true">/</span> {E(a["name"])} <span class="crumb-sep" aria-hidden="true">·</span> <button class="text-btn" type="button" data-chooser-open>Not you? Change</button> <span class="crumb-sep" aria-hidden="true">·</span> <a href="services.html">Explore all services</a></p>
           <p class="coord">{a["coord"]} <span>{a["place"]}</span></p>
           <h1 id="page-title">{E(a["h1"])}</h1>
           <p class="hero-sub">{E(a["intro"])}</p>
@@ -353,6 +373,7 @@ for a in AUDIENCES:
                                 "priceCurrency": "INR", "price": str(price_min(s[6]))} for s in a["services"]]},
           faq_ld(items)]
     names = ", ".join(s[1] for s in a["services"][:4])
+    body = f'    <span hidden data-audience-page="{a["id"]}" data-audience-name="{E(a["name"])}"></span>\n' + body
     page(a["page"], f'{a["name"]} Maps | Terrastory',
          f'{a["intro"]} Includes {names} and more.', body, a["page"], ld)
 
@@ -506,6 +527,10 @@ body = f'''    <section class="hero" aria-labelledby="hero-title">
     <section class="section" id="who" aria-labelledby="who-title">
       <div class="wrap">
         <p class="coord">25.32°N 82.97°E <span>Varanasi</span></p>
+        <div class="welcome-back" hidden>
+          <p>Your maps: <a class="welcome-link" href="#"></a></p>
+          <button class="text-btn" type="button" data-chooser-open>Change</button>
+        </div>
         <h2 id="who-title">Who is this for?</h2>
         <p class="lede">Choose what fits you best to see every map we make for you, with details and prices.</p>
         <ul class="doors" role="list">
