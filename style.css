@@ -19,6 +19,7 @@
   --radius: 18px;
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hand: "Kalam", "Segoe Print", cursive;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   color-scheme: light;
 }
@@ -746,6 +747,47 @@ h3 { font-size: 1.35rem; letter-spacing: -0.005em; }
 .text-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .crumb .text-btn, .crumb a { color: var(--muted); }
 .crumb-sep { margin: 0 .35em; }
+
+/* ---------- Human touches ---------- */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-hindi { font: 400 clamp(1.2rem, 1rem + 1vw, 1.6rem) var(--hand); color: var(--green); margin: -.4em 0 1.1rem; transform: rotate(-1deg); transform-origin: left; }
+.print { position: relative; }
+.print figcaption { font: 400 1rem var(--hand); color: #3b4549; }
+.tape {
+  position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px;
+  background: rgba(200, 135, 58, .28); border-left: 1px dashed rgba(255,255,255,.5); border-right: 1px dashed rgba(255,255,255,.5);
+  transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,.06); pointer-events: none;
+}
+.gallery li:nth-child(even) .tape { transform: rotate(4deg); left: 30%; background: rgba(63, 107, 79, .22); }
+.hand-note {
+  display: flex; gap: 14px; align-items: flex-start; max-width: 620px; margin-top: 8px;
+  padding: 14px 18px; background: #FFF8E6; color: #3a3226; border-radius: 4px 14px 6px 12px;
+  box-shadow: 0 10px 20px -14px rgba(31,42,46,.45); transform: rotate(-.6deg);
+}
+.hand-note p { margin: 0; font: 400 1.125rem/1.45 var(--hand); }
+.hand-icon { flex: none; width: 28px; height: 28px; margin-top: 2px; fill: none; stroke: #8C5A1F; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.door-icon, .pick-icon, .sub-icon { fill: none; stroke: var(--green); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.door-icon { width: 34px; height: 34px; margin-bottom: 6px; }
+.door:hover .door-icon { stroke: var(--ochre-ink); }
+.pick { grid-template-columns: 28px 1fr; column-gap: 12px; align-items: start; }
+.pick-icon { width: 26px; height: 26px; grid-row: span 2; margin-top: 2px; }
+@media (max-width: 599px) { .pick-icon { grid-row: auto; width: 22px; height: 22px; margin-top: 0; } .pick { align-items: center; } }
+.submenu a { grid-template-columns: 24px 1fr; column-gap: 10px; }
+.sub-icon { width: 22px; height: 22px; grid-row: span 2; margin-top: 2px; }
+.studio-note { margin-top: 2rem; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 6px 18px 8px 16px; max-width: 40em; }
+.studio-note p:first-child { font: italic 400 1.125rem/1.6 var(--serif); margin-bottom: 1rem; }
+.signature { font: 400 1.6rem/1 var(--hand); color: var(--ochre-ink); margin: 0; transform: rotate(-2deg); transform-origin: left; }
+.sig-role { margin: 6px 0 0; font-size: .8125rem; color: var(--muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hand-note { background: #2A3340; color: #EDE6D8; } :root:not([data-theme="light"]) .hand-icon { stroke: #E3A963; } }
+:root[data-theme="dark"] .hand-note { background: #2A3340; color: #EDE6D8; }
+:root[data-theme="dark"] .hand-icon { stroke: #E3A963; }
+
+/* menu: bridge the gap so the pointer can reach the items */
+@media (min-width: 960px) {
+  .submenu::before { content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }
+}
 
 /* ---------- Gentle reveal (only a few groups) ---------- */
 .js .reveal > * { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }

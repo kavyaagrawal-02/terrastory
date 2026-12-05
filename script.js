@@ -12,7 +12,7 @@
    Leave a value as "" and its buttons stay hidden.
    ========================================================= */
 const TERRASTORY = {
-  email: "",
+  email: "work.kavyagrawal@gmail.com",
   formEndpoint: "",
   whatsapp: "",
   instagram: "",
@@ -86,7 +86,9 @@ const TERRASTORY = {
       set(!li.classList.contains("is-open"));
     });
     li.addEventListener("mouseenter", () => { if (desktop.matches && !li.classList.contains("is-open")) { hoverOpenedAt = Date.now(); set(true); } });
-    li.addEventListener("mouseleave", () => { if (desktop.matches) set(false); });
+    let closeTimer;
+    li.addEventListener("mouseleave", () => { if (desktop.matches) closeTimer = setTimeout(() => set(false), 220); });
+    li.addEventListener("mouseenter", () => clearTimeout(closeTimer));
     document.addEventListener("click", (e) => { if (!li.contains(e.target)) set(false); });
     li.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
     li.addEventListener("focusout", (e) => { if (desktop.matches && !li.contains(e.relatedTarget)) set(false); });

@@ -18,6 +18,10 @@ LAYERS = LAYERS.replace("We bring the right ones together", "We bring the right 
 ALL = [(a, s) for a in AUDIENCES for s in a["services"]]
 
 
+def icon(a, cls="aud-icon"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{a["icon"]}</svg>'
+
+
 def money(n):
     return "₹{:,}".format(n)
 
@@ -59,7 +63,7 @@ def head(title, desc, page, ld=None, noindex=False):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..650;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..650;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400&display=swap">
   <link rel="stylesheet" href="style.css">
   <script>try {{ var t = localStorage.getItem('ts-theme'); if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}}</script>{lds}
 </head>
@@ -71,7 +75,7 @@ def head(title, desc, page, ld=None, noindex=False):
 def header(active=""):
     aud_active = any(a["page"] == active for a in AUDIENCES)
     subs = "\n".join(
-        f'              <li><a href="{a["page"]}"{" aria-current=\"page\"" if a["page"] == active else ""}><span class="sub-title">{E(a["name"])}</span><span class="sub-text">{E(a["door"])}</span></a></li>'
+        f'              <li><a href="{a["page"]}"{" aria-current=\"page\"" if a["page"] == active else ""}>{icon(a, "sub-icon")}<span class="sub-title">{E(a["name"])}</span><span class="sub-text">{E(a["door"])}</span></a></li>'
         for a in AUDIENCES)
     nav = [("services.html", "All services"), ("index.html#work", "Work"), ("index.html#about", "About")]
     lis = "\n".join(f'          <li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a></li>' for h, t in nav)
@@ -156,7 +160,7 @@ def footer():
 
 
 def chooser():
-    opts = "\n".join(f'''        <li><a class="pick" href="{a["page"]}" data-pick="{a["id"]}"><span class="pick-name">{E(a["name"])}</span><span class="pick-text">{E(a["door"])}</span></a></li>''' for a in AUDIENCES)
+    opts = "\n".join(f'''        <li><a class="pick" href="{a["page"]}" data-pick="{a["id"]}">{icon(a, "pick-icon")}<span class="pick-name">{E(a["name"])}</span><span class="pick-text">{E(a["door"])}</span></a></li>''' for a in AUDIENCES)
     return f'''  <dialog class="chooser" id="chooser" aria-labelledby="chooser-title">
     <div class="chooser-inner">
       <button class="chooser-close" type="button" data-chooser-close aria-label="Close">×</button>
@@ -174,7 +178,21 @@ def chooser():
   </dialog>'''
 
 
+def strip_coords(body):
+    # keep the first coordinate line on pages with a page hero; drop the rest
+    pat = re.compile(r'[ \t]*<p class="coord">[^\n]*?</p>\n')
+    first = [True]
+    def rep(m):
+        if first[0] and '<section class="page-hero' in body[:m.start()]:
+            first[0] = False
+            return m.group(0)
+        return ""
+    return pat.sub(rep, body)
+
+
 def page(name, title, desc, body, active="", ld=None, noindex=False):
+    if not name in ("privacy.html", "terms.html", "404.html"):
+        body = strip_coords(body)
     out = (head(title, desc, name, ld, noindex) + SYMBOLS + header(active) + '\n\n  <main id="main">\n' + body
            + '\n  </main>\n\n' + chooser() + '\n' + footer() + '\n\n  <script src="script.js" defer></script>\n</body>\n</html>\n')
     open(os.path.join(R, name), "w").write(out)
@@ -341,7 +359,13 @@ for a in AUDIENCES:
         <figure class="print print-tilt-r page-hero-print">
           <img src="images/{a["img"]}" width="1200" height="900" alt="{E(a["img_alt"])}">
           <figcaption>Studio sample</figcaption>
+          <span class="tape" aria-hidden="true"></span>
         </figure>
+      </div>
+      <div class="wrap">
+        <aside class="hand-note" aria-label="A tip from the studio">
+          {icon(a, "hand-icon")}<p>{E(a["tip"])}</p>
+        </aside>
       </div>
     </section>
 
@@ -494,6 +518,7 @@ page("enquire.html", "Enquire | Terrastory Custom Maps",
 
 # ------------------------------------------------------------------ home
 doors = "\n".join(f'''          <li><a class="door" href="{a["page"]}">
+            {icon(a, "door-icon")}
             <span class="door-name">{E(a["name"])}</span>
             <span class="door-text">{E(a["door"])}</span>
             <span class="door-count">{len(a["services"])} map types</span>
@@ -508,6 +533,7 @@ tilts = ["print-tilt-l", "", "print-tilt-r", "", "print-tilt-l", "print-tilt-r"]
 gal = "\n".join(f'''          <li><a class="print-link" href="{p}"><figure class="print {t}">
             <img src="images/{img}" width="1200" height="900" loading="lazy" decoding="async" alt="{E(alt)}">
             <figcaption>{E(cap)}</figcaption>
+            <span class="tape" aria-hidden="true"></span>
           </figure></a></li>''' for (img, cap, alt, p), t in zip(gallery, tilts))
 home_faq = GENERAL_FAQ
 body = f'''    <section class="hero" aria-labelledby="hero-title">
@@ -515,7 +541,8 @@ body = f'''    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <p class="coord coord-hero" data-type>28.61°N · 77.21°E</p>
         <h1 id="hero-title" class="hero-title">Every place has a story. We map it.</h1>
-        <p class="hero-sub">Custom maps made from satellite imagery and real geographic data, for gifts, weddings, hotels, treks, land, farms, research, organisations and brands.</p>
+        <p class="hero-hindi" lang="hi">हर जगह की एक कहानी होती है।</p>
+        <p class="hero-sub">Your nani's village. The trail behind your homestay. The plot your family bought in 1998. The study site of your thesis. We read the place from satellite data, then draw it by hand.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#who">Find maps for you</a>
           <a class="btn btn-ghost" href="services.html">Browse all {len(ALL)} services</a>
@@ -532,7 +559,7 @@ body = f'''    <section class="hero" aria-labelledby="hero-title">
           <button class="text-btn" type="button" data-chooser-open>Change</button>
         </div>
         <h2 id="who-title">Who is this for?</h2>
-        <p class="lede">Choose what fits you best to see every map we make for you, with details and prices.</p>
+        <p class="lede">Pick the one that sounds like you. We'll show you every map we make for it, with details and prices.</p>
         <ul class="doors" role="list">
 {doors}
           <li><a class="door door-alt" href="services.html">
@@ -579,14 +606,16 @@ body = f'''    <section class="hero" aria-labelledby="hero-title">
         </div>
         <div class="about-copy">
           <p class="about-lede">Terrastory is a map studio built on geography. We turn satellite imagery and real geographic data into maps people keep, share and use.</p>
-          <p>Every map starts from data: satellite images, terrain, water, green cover and how a place has changed. Then it's designed by hand, so it's as beautiful as it is accurate. We work digitally with families, hotels, planners, developers, farmers, researchers and organisations across India.</p>
+          <p>Every map starts from data: satellite images, terrain, water, green cover and how a place has changed over the years. Then it goes to the drawing table, where we choose what to keep, what to name and what to leave out, so the map is as beautiful as it is accurate. We work digitally with families, hotels, planners, developers, farmers, researchers and organisations across India.</p>
           <ul class="values" role="list">
             <li><h3>Accurate first</h3><p>Real data, clear sources, and honesty about what a map can and can't tell you.</p></li>
             <li><h3>Made by hand</h3><p>No templates. Every map is designed around its place and its purpose.</p></li>
             <li><h3>Easy to order</h3><p>Send a place and an idea. No maps or GIS knowledge needed.</p></li>
           </ul>
-          <aside class="founder-note" aria-label="Founder">
-            <p><strong>Founded by Kavya Agrawal</strong>, a geographer and cartographer specialising in remote sensing and GIS.</p>
+          <aside class="studio-note" aria-label="A note from the founder">
+            <p>"I started Terrastory because a map can hold a memory as well as a measurement. Every map we send out is checked against real data and finished by hand, one place at a time."</p>
+            <p class="signature">Kavya Agrawal</p>
+            <p class="sig-role">Founder · geographer and cartographer</p>
           </aside>
         </div>
       </div>

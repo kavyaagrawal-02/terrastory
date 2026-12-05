@@ -5,7 +5,7 @@
 
 AUDIENCES = [
   {
-    "id": "gifts", "page": "gifts.html", "name": "Gifts & Memories", "short": "Gifts",
+    "id": "gifts", "icon": '<rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.6-3.2-5.5-3.8-5.5-1.2S10.4 7 12 7zm0 0c1.6-3.2 5.5-3.8 5.5-1.2S13.6 7 12 7z"/>', "tip": "Tell us the small things: the neem tree outside the house, the shortcut to school. They make a map feel like home.", "page": "gifts.html", "name": "Gifts & Memories", "short": "Gifts",
     "door": "A personal map of a place that means something.",
     "coord": "26.85°N 80.95°E", "place": "Lucknow",
     "h1": "Map gifts for the places people love.",
@@ -70,7 +70,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "weddings", "page": "weddings.html", "name": "Weddings & Events", "short": "Weddings",
+    "id": "weddings", "icon": '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M7.5 5.5 9 3.5l1.5 2"/>', "tip": "Send us your invite colours. The map should look like it was always part of the card.", "page": "weddings.html", "name": "Weddings & Events", "short": "Weddings",
     "door": "Maps for the big day, the guests and the venue.",
     "coord": "24.58°N 73.71°E", "place": "Udaipur",
     "h1": "Maps for weddings and celebrations.",
@@ -114,7 +114,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "hotels", "page": "hotels.html", "name": "Hotels, Resorts & Homestays", "short": "Hotels & stays",
+    "id": "hotels", "icon": '<path d="M2 20h20M5 20V11l7-5 7 5v9M10 20v-5h4v5"/><path d="M16 4l2-2 3 4" opacity=".6"/>', "tip": "Tell us where you'd take a friend on their first morning. That's usually the heart of the map.", "page": "hotels.html", "name": "Hotels, Resorts & Homestays", "short": "Hotels & stays",
     "door": "Guest maps, trail maps and the story of your landscape.",
     "coord": "31.10°N 77.26°E", "place": "Kufri",
     "h1": "Maps that help guests explore your place.",
@@ -179,7 +179,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "travel", "page": "travel.html", "name": "Travel, Treks & Tourism", "short": "Travel & treks",
+    "id": "travel", "icon": '<path d="M3 20 10 7l4 7 2-3 5 9z"/><path d="M10 7V3l3 1.2-3 1.3" />', "tip": "Send your GPX file and the one spot every trekker photographs. We'll make sure it's on the map.", "page": "travel.html", "name": "Travel, Treks & Tourism", "short": "Travel & treks",
     "door": "Route maps, itineraries and destination guides.",
     "coord": "30.73°N 79.07°E", "place": "Kedarnath",
     "h1": "Maps for treks, tours and travel stories.",
@@ -228,7 +228,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "real-estate", "page": "real-estate.html", "name": "Real Estate, Land & Architecture", "short": "Real estate & land",
+    "id": "real-estate", "icon": '<path d="M3 21V9l6-4 6 4v12M15 21V12l6 2v7M3 21h18M7 12h4M7 16h4"/>', "tip": "Buyers trust what they can check, so we keep every distance honest.", "page": "real-estate.html", "name": "Real Estate, Land & Architecture", "short": "Real estate & land",
     "door": "Location maps, site views and land change over time.",
     "coord": "18.52°N 73.86°E", "place": "Pune",
     "h1": "Maps that sell a location and explain a site.",
@@ -283,7 +283,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "farms", "page": "farms.html", "name": "Farms, Orchards & Agriculture", "short": "Farms & orchards",
+    "id": "farms", "icon": '<path d="M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5zM4 21h16"/>', "tip": "Monsoon or harvest? Tell us which season matters most and we'll compare those dates.", "page": "farms.html", "name": "Farms, Orchards & Agriculture", "short": "Farms & orchards",
     "door": "Field maps, crop health and water on your land.",
     "coord": "31.10°N 77.17°E", "place": "Shimla",
     "h1": "See your farm from space.",
@@ -326,7 +326,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "research", "page": "research.html", "name": "Research, Students & Academia", "short": "Research",
+    "id": "research", "icon": '<circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6M7 10.5l2-2 2 2 2-2"/>', "tip": "Send your journal's figure guidelines first. It saves a whole round of revisions.", "page": "research.html", "name": "Research, Students & Academia", "short": "Research",
     "door": "Publication-ready maps, analysis maps and training.",
     "coord": "28.54°N 77.19°E", "place": "New Delhi",
     "h1": "Publication-ready maps for your research.",
@@ -385,7 +385,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "ngos", "page": "ngos.html", "name": "NGOs, CSR & Institutions", "short": "NGOs & institutions",
+    "id": "ngos", "icon": '<path d="M3 20V12l4-3 4 3v8M13 20v-6l4-3 4 3v6M2 20h20"/><path d="M12 6.5c-1-1.6-3.5-1-3.5.8 0 1.6 3.5 3.7 3.5 3.7s3.5-2.1 3.5-3.7c0-1.8-2.5-2.4-3.5-.8z"/>', "tip": "A before-and-after view from space is often the clearest proof of your work.", "page": "ngos.html", "name": "NGOs, CSR & Institutions", "short": "NGOs & institutions",
     "door": "Project maps, impact maps and campus maps.",
     "coord": "27.60°N 78.05°E", "place": "Hathras",
     "h1": "Maps that show where your work makes a difference.",
@@ -431,7 +431,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "business", "page": "business.html", "name": "Businesses & Brands", "short": "Businesses",
+    "id": "business", "icon": '<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM3 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M10 20v-5h4v5"/>', "tip": "People remember a map with character far longer than a pin on a screen.", "page": "business.html", "name": "Businesses & Brands", "short": "Businesses",
     "door": "Store maps, delivery areas and expansion maps.",
     "coord": "12.97°N 77.59°E", "place": "Bengaluru",
     "h1": "Maps that help customers find you, and help you grow.",
@@ -467,7 +467,7 @@ AUDIENCES = [
     ],
   },
   {
-    "id": "media", "page": "media.html", "name": "Media, Authors & Creators", "short": "Media & creators",
+    "id": "media", "icon": '<path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/>', "tip": "Tell us the story first, then the place. The map should serve the story.", "page": "media.html", "name": "Media, Authors & Creators", "short": "Media & creators",
     "door": "Maps for books, articles, videos and documentaries.",
     "coord": "19.08°N 72.88°E", "place": "Mumbai",
     "h1": "Maps for stories in print and on screen.",
