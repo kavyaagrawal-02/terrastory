@@ -1,57 +1,54 @@
 /* =========================================================
    TERRASTORY SETTINGS — edit only this block
    ---------------------------------------------------------
-   whatsapp : your number with country code, digits only
-              e.g. "919876543210"
-   form     : your Google Form link
-   instagram: your Instagram profile link
-   email    : your email address
-   upiQr    : path to your UPI QR image in the images folder
+   email        : where enquiries go, e.g. "hello@terrastory.in"
+   formEndpoint : optional. A Formspree link such as
+                  "https://formspree.io/f/abcdwxyz". When set,
+                  the enquiry form sends without opening email.
+   whatsapp     : optional. Country code + number, digits only,
+                  e.g. "919876543210"
+   instagram    : optional. Full profile link
+   linkedin     : optional. Full page link
+   Leave a value as "" and its buttons stay hidden.
    ========================================================= */
 const TERRASTORY = {
-  whatsapp: "91XXXXXXXXXX",
-  form: "GOOGLE_FORM_LINK",
-  instagram: "INSTAGRAM_LINK",
-  email: "EMAIL",
-  upiQr: "images/upi-qr.svg"
+  email: "",
+  formEndpoint: "",
+  whatsapp: "",
+  instagram: "",
+  linkedin: ""
 };
 /* ========================================================= */
 
 (function () {
   "use strict";
+  const C = TERRASTORY;
   const root = document.documentElement;
   root.classList.add("js");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isSet = (v) => v && !/^(GOOGLE_FORM_LINK|INSTAGRAM_LINK|EMAIL)$/.test(v) && !/X{4,}/.test(v);
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 
-  /* ---------- Fill in links from the settings ---------- */
-  document.querySelectorAll("[data-wa]").forEach((a) => {
-    const msg = a.getAttribute("data-wa") || "Hi Terrastory!";
-    a.href = "https://wa.me/" + TERRASTORY.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
-    a.target = "_blank";
-    a.rel = "noopener";
+  /* ---------- Contact links: show only what's set ---------- */
+  $$("[data-requires]").forEach((el) => { if (!C[el.dataset.requires]) el.hidden = true; });
+  $$("[data-email]").forEach((a) => { if (C.email) { a.href = "mailto:" + C.email; if (a.textContent.trim() === "—") a.textContent = C.email; } });
+  $$("[data-instagram]").forEach((a) => { if (C.instagram) { a.href = C.instagram; a.target = "_blank"; } });
+  $$("[data-linkedin]").forEach((a) => { if (C.linkedin) { a.href = C.linkedin; a.target = "_blank"; } });
+  $$("[data-wa]").forEach((a) => {
+    if (!C.whatsapp) return;
+    a.href = "https://wa.me/" + C.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(a.dataset.wa || "Hi Terrastory!");
+    a.target = "_blank"; a.rel = "noopener";
   });
-  document.querySelectorAll("[data-form]").forEach((a) => {
-    if (isSet(TERRASTORY.form)) { a.href = TERRASTORY.form; a.target = "_blank"; a.rel = "noopener"; }
-  });
-  document.querySelectorAll("[data-instagram]").forEach((a) => {
-    if (isSet(TERRASTORY.instagram)) { a.href = TERRASTORY.instagram; a.target = "_blank"; }
-  });
-  document.querySelectorAll("[data-email]").forEach((a) => {
-    if (isSet(TERRASTORY.email)) { a.href = "mailto:" + TERRASTORY.email; a.textContent = TERRASTORY.email; }
-  });
-  document.querySelectorAll("[data-upi]").forEach((img) => { img.src = TERRASTORY.upiQr; });
 
   /* ---------- Theme (night map) ---------- */
-  const toggle = document.querySelector(".theme-toggle");
+  const toggle = $(".theme-toggle");
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches;
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches);
   const labelTheme = () => {
     if (!toggle) return;
     const dark = isDark();
     toggle.setAttribute("aria-label", dark ? "Switch to day map" : "Switch to night map");
     toggle.title = dark ? "Day map" : "Night map";
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", dark ? "#14202B" : "#F6F1E7"));
   };
   if (toggle) {
     toggle.addEventListener("click", () => {
@@ -63,8 +60,8 @@ const TERRASTORY = {
   }
 
   /* ---------- Mobile menu ---------- */
-  const menuBtn = document.querySelector(".menu-toggle");
-  const nav = document.getElementById("site-nav");
+  const menuBtn = $(".menu-toggle");
+  const nav = $("#site-nav");
   if (menuBtn && nav) {
     const close = () => { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Open menu"); };
     menuBtn.addEventListener("click", () => {
@@ -77,15 +74,15 @@ const TERRASTORY = {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { close(); menuBtn.focus(); } });
   }
 
-  /* ---------- Services dropdown ---------- */
-  document.querySelectorAll(".has-sub").forEach((li) => {
-    const btn = li.querySelector(".sub-toggle");
+  /* ---------- "Who it's for" dropdown ---------- */
+  $$(".has-sub").forEach((li) => {
+    const btn = $(".sub-toggle", li);
     const set = (open) => { li.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); };
     const desktop = window.matchMedia("(min-width: 960px) and (hover: hover)");
     let hoverOpenedAt = 0;
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (Date.now() - hoverOpenedAt < 500) return; // just opened by hover; keep it open
+      if (Date.now() - hoverOpenedAt < 500) return;
       set(!li.classList.contains("is-open"));
     });
     li.addEventListener("mouseenter", () => { if (desktop.matches && !li.classList.contains("is-open")) { hoverOpenedAt = Date.now(); set(true); } });
@@ -96,7 +93,7 @@ const TERRASTORY = {
   });
 
   /* ---------- Header border on scroll ---------- */
-  const header = document.querySelector(".site-header");
+  const header = $(".site-header");
   if (header) {
     const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -104,7 +101,7 @@ const TERRASTORY = {
   }
 
   /* ---------- Hero coordinates type in ---------- */
-  const coord = document.querySelector("[data-type]");
+  const coord = $("[data-type]");
   if (coord && !reduceMotion) {
     const text = coord.textContent.trim();
     coord.setAttribute("aria-label", text);
@@ -119,8 +116,8 @@ const TERRASTORY = {
     setTimeout(tick, 450);
   }
 
-  /* ---------- Reveal: layer stack and a few groups ---------- */
-  const targets = document.querySelectorAll(".layer-stack, .reveal");
+  /* ---------- Layer stack reveal ---------- */
+  const targets = $$(".layer-stack, .reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
@@ -128,5 +125,151 @@ const TERRASTORY = {
     targets.forEach((t) => io.observe(t));
   } else {
     targets.forEach((t) => t.classList.add("is-in"));
+  }
+
+  /* ---------- Service details: open the one in the link ---------- */
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el && el.tagName === "DETAILS") {
+      el.open = true;
+      el.classList.add("is-target");
+      setTimeout(() => el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }), 60);
+    }
+  };
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+
+  /* ---------- Price filter on audience pages ---------- */
+  const list = $("[data-filterable]");
+  const priceChips = $$(".filter-bar [data-band]");
+  if (list && priceChips.length) {
+    const empty = list.parentElement.querySelector(".empty-note");
+    priceChips.forEach((chip) => chip.addEventListener("click", () => {
+      priceChips.forEach((c) => { c.classList.toggle("is-on", c === chip); c.setAttribute("aria-pressed", String(c === chip)); });
+      const band = chip.dataset.band;
+      let shown = 0;
+      $$(".svc", list).forEach((s) => {
+        let ok = true;
+        if (band !== "all") {
+          const [lo, hi] = band.split("-").map(Number);
+          const p = Number(s.dataset.price);
+          ok = p >= lo && p <= hi;
+        }
+        s.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }));
+  }
+
+  /* ---------- All services: search + audience filter ---------- */
+  const search = $("#cat-search");
+  if (search) {
+    const rows = $$(".cat-row");
+    const groups = $$(".cat-group");
+    const audChips = $$(".catalog-tools [data-aud]");
+    const count = $(".cat-count");
+    const empty = $(".empty-note");
+    let aud = "all";
+    const run = () => {
+      const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      rows.forEach((r) => {
+        const ok = (aud === "all" || r.dataset.aud === aud) && words.every((w) => r.dataset.text.includes(w));
+        r.hidden = !ok;
+        if (ok) shown++;
+      });
+      groups.forEach((g) => { g.hidden = !$$(".cat-row", g).some((r) => !r.hidden); });
+      count.textContent = shown === rows.length ? rows.length + " map types" : shown + " of " + rows.length + " map types";
+      empty.hidden = shown > 0;
+    };
+    audChips.forEach((chip) => chip.addEventListener("click", () => {
+      aud = chip.dataset.aud;
+      audChips.forEach((c) => { c.classList.toggle("is-on", c === chip); c.setAttribute("aria-pressed", String(c === chip)); });
+      run();
+    }));
+    search.addEventListener("input", run);
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) search.value = q;
+    run();
+  }
+
+  /* ---------- Enquiry form ---------- */
+  const form = $("#enquiry");
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    const svcSel = $("#f-svc");
+    const audSel = $("#f-aud");
+    const svc = params.get("service");
+    const forAud = params.get("for");
+    if (svc && svcSel.querySelector('option[value="' + CSS.escape(svc) + '"]')) {
+      svcSel.value = svc;
+      audSel.value = svcSel.selectedOptions[0].dataset.aud || "";
+    } else if (forAud) {
+      audSel.value = forAud;
+    }
+    svcSel.addEventListener("change", () => {
+      const o = svcSel.selectedOptions[0];
+      if (o && o.dataset.aud) audSel.value = o.dataset.aud;
+    });
+
+    const err = $(".form-error", form);
+    const done = $("#enquiry-done");
+    const doneText = $("#done-text");
+    const label = (sel) => (sel.value ? sel.selectedOptions[0].textContent : "");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const missing = $$("[required]", form).filter((f) => !f.value.trim());
+      if (missing.length) {
+        err.textContent = "Please fill in your name, how to reach you, and what the map is for.";
+        err.hidden = false;
+        missing[0].focus();
+        return;
+      }
+      const d = new FormData(form);
+      const lines = [
+        "Name: " + d.get("name"),
+        "Contact: " + d.get("contact"),
+        "I am: " + (label(audSel) || "-"),
+        "Service: " + (label(svcSel) || "Not sure / custom request"),
+        "Place: " + (d.get("place") || "-"),
+        "Needed by: " + (d.get("deadline") || "-"),
+        "Budget: " + (d.get("budget") || "-"),
+        "",
+        String(d.get("details"))
+      ];
+      const subject = "Enquiry: " + (label(svcSel) || "Custom map request");
+
+      const finish = (msg) => {
+        form.hidden = true;
+        done.hidden = false;
+        doneText.textContent = msg;
+        done.focus();
+      };
+
+      if (C.formEndpoint) {
+        try {
+          d.append("_subject", subject);
+          const res = await fetch(C.formEndpoint, { method: "POST", body: d, headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error();
+          finish("Thank you. Your enquiry has been sent, and we'll reply within one working day.");
+        } catch (x) {
+          err.textContent = "Your enquiry couldn't be sent. Please check your connection and try again.";
+          err.hidden = false;
+        }
+        return;
+      }
+      if (C.email) {
+        location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+        finish("Your email app should now open with your enquiry filled in. Press send there, and we'll reply within one working day.");
+        return;
+      }
+      err.textContent = "Online enquiries are opening shortly. Please check back soon.";
+      err.hidden = false;
+    });
   }
 })();

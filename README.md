@@ -1,39 +1,35 @@
 # Terrastory
 
-Website for **Terrastory**, a map studio by Kavya Agrawal.
-*Every place has a story. We map it.*
+Website for **Terrastory**, a map studio. *Every place has a story. We map it.*
 
-Plain HTML, CSS and JavaScript. No build step. Hosted on GitHub Pages: https://kavyaagrawal-02.github.io/terrastory/
+Live: https://kavyaagrawal-02.github.io/terrastory/
 
-## Files
+## How the site is organised
 
-| File | What it is |
-|---|---|
-| `index.html` | Home page (services overview, work, about, FAQ) |
-| `gifts.html`, `resorts.html`, `land.html`, `research.html`, `professionals.html` | Pages for each audience |
-| `contact.html` | Contact page: WhatsApp, form, email, Instagram, payment |
-| `style.css` | All design: colours, fonts, layout, night map |
-| `script.js` | Your links (WhatsApp, form, Instagram, email, UPI QR) at the top, plus small interactions |
-| `privacy.html`, `terms.html` | Legal pages |
-| `404.html` | "Page not found" page |
-| `favicon.svg` | Browser tab icon |
-| `images/` | Gallery samples, social preview image, UPI QR |
-| `robots.txt`, `sitemap.xml` | Help Google find the site |
+- `index.html`: home page with the "Who is this for?" doors
+- Ten audience pages, each listing every service with full details:
+  `gifts.html`, `weddings.html`, `hotels.html`, `travel.html`, `real-estate.html`,
+  `farms.html`, `research.html`, `ngos.html`, `business.html`, `media.html`
+- `services.html`: all services in one place, with search and filters
+- `enquire.html`: enquiry form (service is pre-filled from any "Enquire about this" button)
+- `privacy.html`, `terms.html`, `404.html`
+- Old addresses (`resorts.html`, `land.html`, `professionals.html`, `contact.html`) forward to the new pages
 
-## Quick edits (on the GitHub website)
+## Turning on enquiries and contact links
 
-**Your links:** open `script.js`, click the pencil icon, and change the five values in the box at the top:
+Open `script.js`, click the pencil icon, and fill in the box at the top:
 
 ```js
-whatsapp: "91XXXXXXXXXX",     // country code + number, digits only
-form: "GOOGLE_FORM_LINK",     // your Google Form link
-instagram: "INSTAGRAM_LINK",
-email: "EMAIL",
-upiQr: "images/upi-qr.svg"    // change to "images/upi-qr.png" after uploading your QR
+email: "",         // where enquiries go
+formEndpoint: "",  // optional Formspree link, sends without opening email
+whatsapp: "",      // optional, e.g. "919876543210"
+instagram: "",     // optional
+linkedin: ""       // optional
 ```
 
-**Your own map photos:** upload a photo into `images/` with the same name as the sample it replaces
-(`work-1.webp` … `work-6.webp`), or upload a `.jpg` and change the matching `src` in `index.html`.
-Update the caption and `alt` text next to it.
+Anything left as `""` stays hidden on the site.
 
-**Domain:** the site currently uses `https://kavyaagrawal-02.github.io/terrastory/`. When you buy a domain, replace that address in all `.html` files, `robots.txt` and `sitemap.xml`.
+## Changing services or prices
+
+All services, descriptions and prices live in `_build/data.py`. After editing it, the pages are
+rebuilt with `python3 _build/gen.py .` (ask Claude to do this).
